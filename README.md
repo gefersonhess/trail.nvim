@@ -1,8 +1,12 @@
-# trail
+# trail.nvim
+
+> **This plugin is no longer maintained.** It is replaced by [trail](https://github.com/gefersonhess/trail), a terminal app with the same kind of review and an inbox of your pull requests. Start with its [install steps](https://github.com/gefersonhess/trail/blob/main/docs/usage.md#install).
+>
+> Finish or send the reviews you have open first: the app doesn't read the plugin's comments and progress in `.git/trail/`. [Why it was retired](docs/decisions.md#product).
 
 Review code changes in Neovim by what they affect, not file by file.
 
-trail groups a change into paths: from the entry points that reach a change, down through the calls it makes. You walk a path as a tree with the diff below and comment as you go. Early work, for Go and Rust.
+trail groups a change into paths: from the entry points that reach a change, down through the calls it makes. You walk a path as a tree with the diff below and comment as you go. For Go and Rust.
 
 ## Requirements
 
@@ -13,18 +17,20 @@ trail groups a change into paths: from the entry points that reach a change, dow
 
 ## Install
 
-With lazy.nvim, on the latest 0.x [release](https://github.com/gefersonhess/trail/releases):
+The plugin's repository used to be `gefersonhess/trail`, which is now the app. If your config still has that name, change it to `gefersonhess/trail.nvim`.
+
+With lazy.nvim, on the last 0.x [release](https://github.com/gefersonhess/trail.nvim/releases):
 
 ```lua
 {
-  "gefersonhess/trail",
+  "gefersonhess/trail.nvim",
   version = "0.*",
   build = "cd engine && cargo build --release",
   cmd = "Trail",
 }
 ```
 
-Drop `version` to follow `main` instead.
+Drop `version` to use `main` instead, which has a few later changes.
 
 ## Run
 
@@ -39,7 +45,7 @@ In Neovim:
 Or as its own app, without your config, after putting the engine on your `PATH`:
 
 ```sh
-ln -s ~/.local/share/nvim/lazy/trail/engine/target/release/trail ~/.local/bin/trail
+ln -s ~/.local/share/nvim/lazy/trail.nvim/engine/target/release/trail ~/.local/bin/trail
 trail '#123'
 ```
 
